@@ -1,50 +1,24 @@
-# macOS system files
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/.svelte-kit
+/build
+
+# OS
 .DS_Store
-
-# Node.js dependencies
-node_modules/
-
-# Python cache and environment
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-env/
-venv/
-
-# Logs
-*.log
-
-# OS-generated files
 Thumbs.db
-ehthumbs.db
-Desktop.ini
 
-# Compiled binaries and temporary files
-*.o
-*.obj
-*.so
-*.exe
-*.dll
-*.class
-
-# Editor/IDE files
-.vscode/
-.idea/
-*.swp
-*~
-*.sublime-project
-*.sublime-workspace
-
-# Environment and config
+# Env
 .env
-*.local
-*.bak
-*.tmp
+.env.*
+!.env.example
+!.env.test
 
-# Archives
-*.zip
-*.tar
-*.gz
-*.rar
-*.7z
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
