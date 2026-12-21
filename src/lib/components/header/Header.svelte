@@ -1,0 +1,89 @@
+<script>
+	import { resolve } from '$app/paths';
+</script>
+
+<header>
+	<a class="brand" href={resolve('/#home')} aria-label="Beebe Family Recipes home">
+		<span class="brand-mark" aria-hidden="true">B</span>
+		<span class="brand-text">
+			<strong>Beebe Family</strong>
+			<small>Recipes</small>
+		</span>
+	</a>
+</header>
+
+<style>
+	header {
+		position: sticky;
+		top: 0;
+		display: flex;
+		height: 100vh;
+		flex-direction: column;
+		padding: 28px 17px 18px;
+		background: var(--teal-900);
+		color: var(--neutral-50);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0 5px 38px;
+	}
+
+	.brand-mark {
+		display: grid;
+		width: 37px;
+		height: 37px;
+		flex: 0 0 auto;
+		place-items: center;
+		border: 1px solid var(--teal-400);
+		border-radius: 50%;
+		color: var(--amber-200);
+		font-family: var(--script-font);
+		font-size: 1.5rem;
+	}
+
+	.brand-text {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+
+		strong {
+			font-size: 1.1rem;
+			font-weight: 200;
+		}
+
+		small {
+			color: var(--teal-200);
+			font-family: var(--sans-font);
+			font-size: 0.7rem;
+			letter-spacing: 0.13em;
+			text-transform: uppercase;
+		}
+	}
+
+	@media (max-width: 1050px) {
+		header {
+			padding-inline: 8px;
+		}
+	}
+
+	@media (max-width: 760px) {
+		header {
+			position: static;
+			height: auto;
+			padding: 12px 5%;
+		}
+
+		.brand {
+			padding: 0 0 11px;
+		}
+
+		.brand-mark {
+			width: 30px;
+			height: 30px;
+			font-size: 1.25rem;
+		}
+	}
+</style>
