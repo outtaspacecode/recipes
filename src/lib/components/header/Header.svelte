@@ -73,7 +73,7 @@
 		header {
 			position: static;
 			height: auto;
-			padding: 12px 5%;
+			padding: 26px 5% 12px;
 		}
 
 		.brand {

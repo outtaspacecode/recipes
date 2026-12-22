@@ -90,8 +90,12 @@
 
 body {
 	color: var(--umber-900);
-	background: var(--neutral-100);
+	background: var(--teal-900);
 	font-family: var(--serif-font);
+}
+
+main {
+	background: var(--neutral-100);
 }
 
 a {

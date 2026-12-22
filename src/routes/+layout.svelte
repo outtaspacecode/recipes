@@ -1,6 +1,7 @@
 <script>
 	import favicon from '#lib/assets/favicon.svg';
 	import Header from '#lib/components/header/Header.svelte';
+	import TopBar from '#lib/components/topbar/TopBar.svelte';
 
 	import '#lib/styles/default.css';
 
@@ -21,6 +22,7 @@
 <div class="shell">
 	<Header />
 	<main>
+		<TopBar />
 		{@render children()}
 	</main>
 </div>
@@ -30,6 +32,10 @@
 		display: grid;
 		min-height: 100vh;
 		grid-template-columns: 200px minmax(0, 1fr);
+	}
+
+	main {
+		height: 100vh;
 	}
 
 	@media (max-width: 1050px) {
