@@ -1,5 +1,10 @@
 <script>
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+
+	import HeaderSection from '#lib/components/header/HeaderSection.svelte';
+	import MenuLink from '#lib/components/header/menu/MenuLink.svelte';
+	import SiteMenu from '#lib/components/header/menu/SiteMenu.svelte';
 </script>
 
 <header>
@@ -10,6 +15,24 @@
 			<small>Recipes</small>
 		</span>
 	</a>
+
+	<HeaderSection label="Your kitchen">
+		<SiteMenu>
+			<MenuLink href={resolve('/')} icon="⌂" label="Home" active={page.url.pathname === '/'} />
+			<MenuLink
+				href={resolve('/')}
+				icon="▤"
+				label="Recipe box"
+				active={page.url.pathname === '/recipe'}
+			/>
+			<MenuLink
+				href={resolve('/')}
+				icon="◷"
+				label="This week"
+				active={page.url.pathname === '/week'}
+			/>
+		</SiteMenu>
+	</HeaderSection>
 </header>
 
 <style>
