@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>Home | Beebe Family Recipes</title>
+	<title>Home — Beebe Family Recipes</title>
 </svelte:head>
 
 <div class="dashboard">

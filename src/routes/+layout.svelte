@@ -4,6 +4,7 @@
 	import TopBar from '#lib/components/topbar/TopBar.svelte';
 
 	import '#lib/styles/default.css';
+	import { page } from '$app/state';
 
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
@@ -19,13 +20,19 @@
 	/>
 </svelte:head>
 
-<div class="shell">
-	<Header />
+{#if page.url.pathname === '/login'}
 	<main>
-		<TopBar />
 		{@render children()}
 	</main>
-</div>
+{:else}
+	<div class="shell">
+		<Header />
+		<main>
+			<TopBar />
+			{@render children()}
+		</main>
+	</div>
+{/if}
 
 <style>
 	.shell {

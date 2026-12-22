@@ -20,7 +20,7 @@
 		<SiteMenu>
 			<MenuLink href={resolve('/')} icon="⌂" label="Home" active={page.url.pathname === '/'} />
 			<MenuLink
-				href={resolve('/')}
+				href={resolve('/login')}
 				icon="▤"
 				label="Recipe box"
 				active={page.url.pathname === '/recipe'}
@@ -50,21 +50,21 @@
 	.brand {
 		display: flex;
 		align-items: center;
-		gap: 0.8rem;
+		gap: 10px;
 		padding: 0 5px 38px;
 	}
 
 	.brand-mark {
 		display: grid;
-		width: 37px;
-		height: 37px;
-		flex: 0 0 auto;
+		width: 34px;
+		height: 34px;
 		place-items: center;
-		border: 1px solid var(--teal-400);
+		border: 1px solid var(--teal-500);
 		border-radius: 50%;
 		color: var(--amber-200);
 		font-family: var(--script-font);
-		font-size: 1.5rem;
+		font-size: 1.4rem;
+		font-weight: 600;
 	}
 
 	.brand-text {
