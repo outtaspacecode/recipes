@@ -71,8 +71,8 @@
 	--umber-900: #4c3b2e;
 	--umber-950: #2b2018;
 
-	--serif-font: 'DM Serif Display', 'Times New Roman', Times, serif;
-	--sans-font: 'DM Sans', 'Lucida Sans', Geneva, Verdana, sans-serif;
+	--serif-font: 'Merriweather', 'Times New Roman', Times, serif;
+	--sans-font: 'Noto Sans', 'Lucida Sans', Geneva, Verdana, sans-serif;
 	--mono-font: 'Cutive Mono', 'Courier New', Courier, monospace;
 	--script-font: Ballet, 'Brush Script MT', 'Segoe Script', cursive;
 }

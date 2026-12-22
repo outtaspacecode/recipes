@@ -26,7 +26,7 @@
 		padding: 0 10px;
 		border-radius: 3px;
 		color: var(--teal-100);
-		font-size: 0.85rem;
+		font-size: 0.8rem;
 		transition:
 			background 0.3s ease,
 			color 0.3s ease;
@@ -54,7 +54,7 @@
 			min-height: 31px;
 			flex: 0 0 auto;
 			gap: 6px;
-			padding-inline: 8px;
+			padding-inline: 12px;
 		}
 	}
 </style>

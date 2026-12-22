@@ -17,8 +17,8 @@
 		margin: 0 0 12px 10px;
 		color: var(--teal-300);
 		font-family: var(--sans-font);
-		font-size: 0.65rem;
-		font-weight: 600;
+		font-size: 0.6rem;
+		font-weight: 500;
 		letter-spacing: 0.15em;
 		text-transform: uppercase;
 	}

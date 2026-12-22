@@ -73,15 +73,16 @@
 		gap: 3px;
 
 		strong {
-			font-size: 1.1rem;
-			font-weight: 200;
+			font-weight: 400;
+			font-size: 0.9rem;
+			letter-spacing: 0.5px;
 		}
 
 		small {
 			color: var(--teal-200);
 			font-family: var(--sans-font);
-			font-size: 0.7rem;
-			letter-spacing: 0.13em;
+			font-size: 0.6rem;
+			letter-spacing: 1px;
 			text-transform: uppercase;
 		}
 	}
@@ -96,7 +97,7 @@
 		header {
 			position: static;
 			height: auto;
-			padding: 26px 5% 12px;
+			padding: 28px 5% 12px;
 		}
 
 		.brand {

@@ -20,7 +20,13 @@
 <label class="search-box">
 	<span class="search-icon" aria-hidden="true">⌕</span>
 	<span class="sr-only">Search family recipes</span>
-	<input type="search" bind:value={searchTerm} bind:this={input} placeholder="Find a recipe" />
+	<input
+		id="search"
+		type="search"
+		bind:value={searchTerm}
+		bind:this={input}
+		placeholder="Find a recipe"
+	/>
 	{#if searchTerm}
 		<button
 			class="search-clear"
@@ -117,5 +123,11 @@
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		clip-path: inset(50%);
+	}
+
+	@media (max-width: 760px) {
+		.search-box {
+			flex: 1;
+		}
 	}
 </style>
