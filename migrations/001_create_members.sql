@@ -1,0 +1,60 @@
+CREATE TYPE family_roles AS ENUM (
+  'member',
+  'head'
+);
+
+CREATE TABLE families (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  surname VARCHAR(255) NOT NULL,
+
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE members (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+  family_id UUID NOT NULL REFERENCES families(id),
+  first_name VARCHAR(255) NOT NULL,
+  middle_name VARCHAR(255),
+
+  birthdate DATE NOT NULL,
+
+  email VARCHAR(255) NOT NULL,
+  role family_roles NOT NULL DEFAULT 'member',
+  password_hash TEXT NOT NULL,
+
+  is_admin BOOLEAN NOT NULL DEFAULT FALSE,
+  is_revoked BOOLEAN NOT NULL DEFAULT FALSE,
+
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+  CONSTRAINT members_email_format
+    CHECK (email ~ '^[^\s@]+@[^\s@]+\.[^\s@]+$'),
+
+  CONSTRAINT members_email_len
+    CHECK (CHAR_LENGTH(email) <= 254)
+);
+
+CREATE UNIQUE INDEX members_email_lower_idx
+  ON members (LOWER(email));
+
+CREATE INDEX members_family_id_idx
+  ON members (family_id);
+
+CREATE FUNCTION set_updated_at() RETURNS trigger AS $$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER families_set_updated_at
+  BEFORE UPDATE ON families
+  FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+CREATE TRIGGER members_set_updated_at
+  BEFORE UPDATE ON members
+  FOR EACH ROW EXECUTE FUNCTION set_updated_at();
