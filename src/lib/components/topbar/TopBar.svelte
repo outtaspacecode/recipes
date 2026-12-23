@@ -30,7 +30,7 @@
 		background: transparent;
 		color: var(--teal-700);
 		font-family: var(--sans-font);
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 
 		&:hover {
 			color: var(--teal-500);
