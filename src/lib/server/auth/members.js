@@ -1,0 +1,163 @@
+import { db } from '#lib/server/db.js';
+import { hashPassword } from '#lib/server/auth/password.js';
+
+/** @typedef {App.Member & { password_hash: string }} AuthMember */
+
+/**
+ * Creates a new member account.
+ *
+ * @param {Object} data
+ * @param {string} data.familyId
+ * @param {string} data.firstName
+ * @param {string} data.middleName
+ * @param {string} data.birthdate
+ * @param {string} data.email
+ * @param {string} data.password
+ * @returns {Promise<App.Member>}
+ */
+export async function createMember({
+	familyId,
+	firstName,
+	middleName,
+	birthdate,
+	email,
+	password
+}) {
+	const passwordHash = await hashPassword(password);
+
+	const result = await db.query(
+		`WITH new_member AS (
+      INSERT INTO members (
+        family_id,
+        first_name,
+        middle_name,
+        birthdate,
+        email,
+        password_hash
+      ) VALUES (
+        $1, $2, $3,
+        $4, $5, $6
+      ) RETURNING *
+    ) SELECT
+      m.id,
+      m.first_name,
+      m.middle_name,
+      f.surname,
+      m.birthdate,
+      m.email,
+      m.role,
+      m.is_admin,
+      m.created_at,
+      m.updated_at
+    FROM new_member m
+    JOIN families f ON m.family_id = f.id`,
+		[familyId, firstName, middleName, birthdate, email, passwordHash]
+	);
+
+	return result.rows[0];
+}
+
+/**
+ * Retrieves a member by email.
+ *
+ * @param {string} email
+ * @returns {Promise<App.Member | null>}
+ */
+export async function getMemberByEmail(email) {
+	const result = await db.query(
+		`SELECT
+      m.id,
+      m.first_name,
+      m.middle_name,
+      f.surname,
+      m.birthdate,
+      m.email,
+      m.role,
+      m.is_admin,
+      m.created_at,
+      m.updated_at
+    FROM members m
+    JOIN families f ON m.family_id = f.id
+    WHERE LOWER(email) = LOWER($1)`,
+		[email.trim()]
+	);
+
+	return result.rows[0] ?? null;
+}
+
+/**
+ * Retireves a member by ID.
+ *
+ * @param {string} id
+ * @returns {Promise<App.Member | null>}
+ */
+export async function getUserById(id) {
+	const result = await db.query(
+		`SELECT
+      m.id,
+      m.first_name,
+      m.middle_name,
+      f.surname,
+      m.birthdate,
+      m.email,
+      m.role,
+      m.is_admin,
+      m.created_at,
+      m.updated_at
+    FROM members m
+    JOIN families f ON m.family_id = f.id
+    WHERE id = $1`,
+		[id]
+	);
+
+	return result.rows[0] ?? null;
+}
+
+/**
+ * Retrieves a member's authentication data.
+ * IMPORTANT! Should only be used by server-side authentication logic.
+ *
+ * @param {string} email
+ * @returns {Promise<AuthMember | null>}
+ */
+export async function getMemberByEmailForAuth(email) {
+	const result = await db.query(
+		`SELECT
+      m.id,
+      m.first_name,
+      m.middle_name,
+      f.surname,
+      m.birthdate,
+      m.email,
+      m.role,
+      m.password_hash,
+      m.is_admin,
+      m.created_at,
+      m.updated_at
+    FROM members m
+    JOIN families f ON m.family_id = f.id
+    WHERE LOWER(email) = LOWER($1)`,
+		[email.trim()]
+	);
+
+	return result.rows[0] ?? null;
+}
+
+/**
+ * Checks if an email exists in the database.
+ *
+ * @param {string} email
+ * @returns {Promise<boolean>}
+ */
+export async function emailExists(email) {
+	const result = await db.query(
+		`SELECT id
+    FROM members
+    WHERE LOWER(email) = LOWER($1)
+    LIMIT 1`,
+		[email.trim()]
+	);
+
+	if (!result.rowCount) return false;
+	return result.rowCount > 0;
+}

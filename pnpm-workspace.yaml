@@ -1,3 +1,4 @@
 engineStrict: true
 allowBuilds:
+  argon2: true
   esbuild: true
