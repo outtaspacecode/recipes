@@ -26,6 +26,11 @@
 			required
 		/>
 
+		<label class="remember">
+			<input type="checkbox" name="remember" checked />
+			<span>Keep me signed in</span>
+		</label>
+
 		<button type="submit">Sign in <span aria-hidden="true">&rarr;</span></button>
 	</form>
 </div>
@@ -83,7 +88,7 @@
 		font-weight: 600;
 	}
 
-	input {
+	input:not([type='checkbox']) {
 		width: 100%;
 		height: 40px;
 		margin-bottom: 17px;
@@ -103,6 +108,22 @@
 			border-color: var(--teal-500);
 			outline: 1px solid var(--teal-500);
 			outline-offset: 1px;
+		}
+	}
+
+	.remember {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--umber-600);
+		font-size: 0.8rem;
+		margin: 0 0 22px;
+
+		input {
+			height: 18px;
+			width: 18px;
+			accent-color: var(--teal-700);
+			cursor: pointer;
 		}
 	}
 

@@ -40,15 +40,15 @@ export async function createMember({
       ) RETURNING *
     ) SELECT
       m.id,
-      m.first_name,
-      m.middle_name,
-      f.surname,
+      m.first_name AS "firstName",
+      m.middle_name AS "middleName",
+      f.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
-      m.is_admin,
-      m.created_at,
-      m.updated_at
+      m.is_admin AS "isAdmin",
+      m.created_at AS "createdAt",
+      m.updated_at AS "updatedAt"
     FROM new_member m
     JOIN families f ON m.family_id = f.id`,
 		[familyId, firstName, middleName, birthdate, email, passwordHash]
@@ -67,15 +67,15 @@ export async function getMemberByEmail(email) {
 	const result = await db.query(
 		`SELECT
       m.id,
-      m.first_name,
-      m.middle_name,
-      f.surname,
+      m.first_name AS "firstName",
+      m.middle_name AS "middleName",
+      f.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
-      m.is_admin,
-      m.created_at,
-      m.updated_at
+      m.is_admin AS "isAdmin",
+      m.created_at AS "createdAt",
+      m.updated_at AS "updatedAt"
     FROM members m
     JOIN families f ON m.family_id = f.id
     WHERE LOWER(email) = LOWER($1)`,
@@ -95,15 +95,15 @@ export async function getUserById(id) {
 	const result = await db.query(
 		`SELECT
       m.id,
-      m.first_name,
-      m.middle_name,
-      f.surname,
+      m.first_name AS "firstName",
+      m.middle_name AS "middleName",
+      f.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
-      m.is_admin,
-      m.created_at,
-      m.updated_at
+      m.is_admin AS "isAdmin",
+      m.created_at AS "createdAt",
+      m.updated_at AS "updatedAt"
     FROM members m
     JOIN families f ON m.family_id = f.id
     WHERE id = $1`,
@@ -124,16 +124,16 @@ export async function getMemberByEmailForAuth(email) {
 	const result = await db.query(
 		`SELECT
       m.id,
-      m.first_name,
-      m.middle_name,
-      f.surname,
+      m.first_name AS "firstName",
+      m.middle_name AS "middleName",
+      f.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
       m.password_hash,
-      m.is_admin,
-      m.created_at,
-      m.updated_at
+      m.is_admin AS "isAdmin",
+      m.created_at AS "createdAt",
+      m.updated_at AS "updatedAt"
     FROM members m
     JOIN families f ON m.family_id = f.id
     WHERE LOWER(email) = LOWER($1)`,

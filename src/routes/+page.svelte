@@ -1,5 +1,7 @@
 <script>
 	import { resolve } from '$app/paths';
+
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -10,7 +12,11 @@
 	<div class="dashboard-head">
 		<div>
 			<p class="eyebrow"><span></span> Family recipes</p>
-			<h1>Welcome back.</h1>
+			{#if data.member}
+				<h1>Welcome back, {data.member.firstName}</h1>
+			{:else}
+				<h1>Welcome back.</h1>
+			{/if}
 			<p class="heading">Browse recipes, ingredients, and notes from your collection.</p>
 		</div>
 		<div class="actions">
@@ -20,6 +26,12 @@
 			</a>
 		</div>
 	</div>
+
+	{#if data.member}
+		<form method="POST" action="/logout">
+			<button type="submit">Log Out</button>
+		</form>
+	{/if}
 </div>
 
 <style>
