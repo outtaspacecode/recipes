@@ -1,3 +1,7 @@
+<script>
+	let { form, redirectTo } = $props();
+</script>
+
 <div class="login-panel">
 	<div class="heading">
 		<p class="eyebrow"><span></span> Family members</p>
@@ -6,6 +10,7 @@
 	</div>
 
 	<form method="POST" class="login-form">
+		<input type="hidden" name="redirectTo" value={redirectTo} />
 		<label for="email">Email address</label>
 		<input
 			id="email"
@@ -13,6 +18,7 @@
 			type="email"
 			autocomplete="email"
 			placeholder="you@example.com"
+			value={form?.email}
 			required
 		/>
 

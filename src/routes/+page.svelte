@@ -26,12 +26,6 @@
 			</a>
 		</div>
 	</div>
-
-	{#if data.member}
-		<form method="POST" action="/logout">
-			<button type="submit">Log Out</button>
-		</form>
-	{/if}
 </div>
 
 <style>

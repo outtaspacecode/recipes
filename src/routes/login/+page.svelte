@@ -1,5 +1,6 @@
 <script>
 	import LoginForm from '#lib/components/login/LoginForm.svelte';
+	let { form, data } = $props();
 </script>
 
 <svelte:head>
@@ -27,7 +28,7 @@
 			<p class="footer"></p>
 		</div>
 
-		<LoginForm />
+		<LoginForm {form} redirectTo={data.redirectTo} />
 	</section>
 </div>
 

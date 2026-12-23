@@ -20,7 +20,7 @@
 		<SiteMenu>
 			<MenuLink href={resolve('/')} icon="⌂" label="Home" active={page.url.pathname === '/'} />
 			<MenuLink
-				href={resolve('/login')}
+				href={resolve('/')}
 				icon="▤"
 				label="Recipe box"
 				active={page.url.pathname === '/recipe'}

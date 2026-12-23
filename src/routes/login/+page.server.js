@@ -3,6 +3,11 @@ import { createSession } from '#lib/server/auth/sessions.js';
 import { getMemberByEmailForAuth } from '#lib/server/auth/members.js';
 import { fail, redirect } from '@sveltejs/kit';
 
+/** @type {import('./$types').PageServerLoad} */
+export function load({ url }) {
+	return { redirectTo: getSafeRedirectTo(url.searchParams.get('redirectTo')) };
+}
+
 /** @type {import('./$types').Actions} */
 export const actions = {
 	default: async ({ request, cookies }) => {
@@ -12,11 +17,13 @@ export const actions = {
 			.trim()
 			.toLowerCase();
 		const password = String(formData.get('password') ?? '');
+		const redirectTo = getSafeRedirectTo(String(formData.get('redirectTo') ?? ''));
 
 		if (!email || !password) {
 			return fail(400, {
 				error: 'All fields are required.',
-				email
+				email,
+				redirectTo
 			});
 		}
 
@@ -25,7 +32,8 @@ export const actions = {
 		if (!member || !(await verifyPassword(member.password_hash, password))) {
 			return fail(409, {
 				error: 'Invalid email or password.',
-				email
+				email,
+				redirectTo
 			});
 		}
 
@@ -41,6 +49,24 @@ export const actions = {
 			...(remember ? { expires: session.expiresAt } : {})
 		});
 
-		redirect(303, '/');
+		redirect(303, redirectTo);
 	}
 };
+
+/**
+ * Determines if the redirect destination is valid.
+ *
+ * @param {string | null} destination
+ * @returns {string}
+ */
+function getSafeRedirectTo(destination) {
+	if (
+		destination?.startsWith('/') &&
+		!destination.startsWith('//') &&
+		!destination.startsWith('/login')
+	) {
+		return destination;
+	}
+
+	return '/';
+}
