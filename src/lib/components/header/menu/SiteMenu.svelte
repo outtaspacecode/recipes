@@ -20,7 +20,7 @@
 			flex-direction: row;
 			gap: 4px;
 			overflow-x: auto;
-			padding-top: 9px;
+			padding: 9px 0;
 			border-top: 1px solid var(--teal-700);
 		}
 	}

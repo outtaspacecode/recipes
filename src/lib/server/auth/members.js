@@ -161,3 +161,35 @@ export async function emailExists(email) {
 	if (!result.rowCount) return false;
 	return result.rowCount > 0;
 }
+
+/**
+ * Gets all members grouped into families.
+ *
+ * @returns {Promise<App.Member[][]>}
+ */
+export async function getAllMembers() {
+	const result = await db.query(
+		`SELECT json_agg(
+      json_build_object(
+        'id', m.id,
+        'firstName', m.first_name,
+        'middleName', m.middle_name,
+        'lastName', f.surname,
+        'birthdate', m.birthdate,
+        'email', m.email,
+        'role', m.role,
+        'isAdmin', m.is_admin,
+        'createdAt', m.created_at,
+        'updatedAt', m.updated_at
+      )
+      ORDER BY m.id
+    ) AS family_members
+    FROM members m
+    JOIN families f ON m.family_id = f.id
+    GROUP BY f.id
+    ORDER BY f.surname`
+	);
+
+	console.log(result.rows.map((row) => row.family_members));
+	return result.rows.map((row) => row.family_members);
+}

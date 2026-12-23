@@ -5,6 +5,7 @@
 	import HeaderSection from '#lib/components/header/HeaderSection.svelte';
 	import MenuLink from '#lib/components/header/menu/MenuLink.svelte';
 	import SiteMenu from '#lib/components/header/menu/SiteMenu.svelte';
+	import MenuList from './menu/MenuList.svelte';
 </script>
 
 <header>
@@ -33,6 +34,18 @@
 			/>
 		</SiteMenu>
 	</HeaderSection>
+	{#if page.data.member.isAdmin}
+		<HeaderSection label="Admin">
+			<MenuList>
+				<MenuLink
+					href={resolve('/(admin)/members')}
+					icon="@"
+					label="Members"
+					active={page.url.pathname === '/members'}
+				/>
+			</MenuList>
+		</HeaderSection>
+	{/if}
 </header>
 
 <style>
@@ -97,7 +110,7 @@
 		header {
 			position: static;
 			height: auto;
-			padding: 28px 5% 12px;
+			padding: 28px 5% 0;
 		}
 
 		.brand {
