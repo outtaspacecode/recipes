@@ -2,8 +2,8 @@
 	import { resolve } from '$app/paths';
 
 	import Dashboard from '#lib/components/dashboard/Dashboard.svelte';
-	import DashboardAction from '#lib/components/dashboard/DashboardAction.svelte';
-	import DashboardHeading from '#lib/components/dashboard/DashboardHeading.svelte';
+	import DashboardAction from '#lib/components/dashboard/heading/DashboardAction.svelte';
+	import DashboardHeading from '#lib/components/dashboard/heading/DashboardHeading.svelte';
 
 	let { data } = $props();
 </script>

@@ -38,10 +38,10 @@
 		<HeaderSection label="Admin">
 			<MenuList>
 				<MenuLink
-					href={resolve('/(admin)/members')}
+					href={resolve('/admin/members')}
 					icon="@"
 					label="Members"
-					active={page.url.pathname === '/members'}
+					active={page.url.pathname === '/admin/members'}
 				/>
 			</MenuList>
 		</HeaderSection>
