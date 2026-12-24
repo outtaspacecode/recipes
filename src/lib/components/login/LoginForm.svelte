@@ -1,5 +1,5 @@
 <script>
-	let { form, redirectTo } = $props();
+	let { form, redirectTo, dbUp } = $props();
 </script>
 
 <div class="login-panel">
@@ -7,6 +7,12 @@
 		<p class="eyebrow"><span></span> Family members</p>
 		<h2>Welcome back</h2>
 		<p>Sign in to open your recipe book.</p>
+
+		{#if !dbUp}
+			<div class="db-error">
+				<em>We're sorry, the site seems to be unresponsive. Please try again later.</em>
+			</div>
+		{/if}
 	</div>
 
 	<form method="POST" class="login-form">
@@ -19,6 +25,7 @@
 			autocomplete="email"
 			placeholder="you@example.com"
 			value={form?.email}
+			disabled={!dbUp}
 			required
 		/>
 
@@ -29,6 +36,7 @@
 			type="password"
 			autocomplete="current-password"
 			placeholder="Your password"
+			disabled={!dbUp}
 			required
 		/>
 
@@ -37,7 +45,7 @@
 			<span>Keep me signed in</span>
 		</label>
 
-		<button type="submit">Sign in <span aria-hidden="true">&rarr;</span></button>
+		<button type="submit" disabled={!dbUp}>Sign in <span aria-hidden="true">&rarr;</span></button>
 	</form>
 </div>
 
@@ -81,6 +89,15 @@
 		line-height: 1.6;
 	}
 
+	.db-error {
+		margin-top: 18px;
+
+		em {
+			font-size: 0.9rem;
+			color: var(--amber-600);
+		}
+	}
+
 	.login-form {
 		display: flex;
 		flex-direction: column;
@@ -114,6 +131,11 @@
 			border-color: var(--teal-500);
 			outline: 1px solid var(--teal-500);
 			outline-offset: 1px;
+		}
+
+		&:disabled {
+			cursor: not-allowed;
+			background: var(--neutral-200);
 		}
 	}
 
@@ -153,7 +175,12 @@
 		}
 
 		&:hover {
-			background: var(--teal-600);
+			background: var(--teal-900);
+		}
+
+		&:disabled {
+			background: var(--teal-400);
+			cursor: not-allowed;
 		}
 	}
 

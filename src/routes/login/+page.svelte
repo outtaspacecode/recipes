@@ -28,7 +28,7 @@
 			<p class="footer"></p>
 		</div>
 
-		<LoginForm {form} redirectTo={data.redirectTo} />
+		<LoginForm {form} redirectTo={data.redirectTo} dbUp={data.dbUp} />
 	</section>
 </div>
 

@@ -2,10 +2,11 @@ import { verifyPassword } from '#lib/server/auth/password.js';
 import { createSession } from '#lib/server/auth/sessions.js';
 import { getMemberByEmailForAuth } from '#lib/server/auth/members.js';
 import { fail, redirect } from '@sveltejs/kit';
+import { dbUp } from '#lib/server/db.js';
 
 /** @type {import('./$types').PageServerLoad} */
-export function load({ url }) {
-	return { redirectTo: getSafeRedirectTo(url.searchParams.get('redirectTo')) };
+export async function load({ url }) {
+	return { redirectTo: getSafeRedirectTo(url.searchParams.get('redirectTo')), dbUp: await dbUp() };
 }
 
 /** @type {import('./$types').Actions} */
