@@ -3,8 +3,10 @@
 	import SearchBox from './SearchBox.svelte';
 </script>
 
-<div class="topbar">
-	<SearchBox />
+<div class="topbar" style:justify-content={page.url.pathname === '/' ? 'end' : 'space-between'}>
+	{#if page.url.pathname !== '/'}
+		<SearchBox />
+	{/if}
 	{#if page.data.member}
 		<form method="POST" action="/logout">
 			<button type="submit">Sign out</button>
@@ -17,7 +19,6 @@
 		display: flex;
 		height: 66px;
 		align-items: center;
-		justify-content: space-between;
 		gap: 21px;
 		padding: 0 4.2%;
 		border-bottom: 1px solid var(--neutral-200);

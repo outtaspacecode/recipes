@@ -91,7 +91,7 @@ export async function getMemberByEmail(email) {
  * @param {string} id
  * @returns {Promise<App.Member | null>}
  */
-export async function getUserById(id) {
+export async function getMemberById(id) {
 	const result = await db.query(
 		`SELECT
       m.id,
@@ -106,7 +106,7 @@ export async function getUserById(id) {
       m.updated_at AS "updatedAt"
     FROM members m
     JOIN families f ON m.family_id = f.id
-    WHERE id = $1`,
+    WHERE m.id = $1`,
 		[id]
 	);
 
@@ -190,6 +190,5 @@ export async function getAllMembers() {
     ORDER BY f.surname`
 	);
 
-	console.log(result.rows.map((row) => row.family_members));
 	return result.rows.map((row) => row.family_members);
 }
