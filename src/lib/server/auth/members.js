@@ -13,6 +13,8 @@ import { hashPassword } from '#lib/server/auth/password.js';
  * @param {string} data.birthdate
  * @param {string} data.email
  * @param {string} data.password
+ * @param {string} data.role
+ * @param {boolean} data.isAdmin
  * @returns {Promise<App.Member>}
  */
 export async function createMember({
@@ -21,7 +23,9 @@ export async function createMember({
 	middleName,
 	birthdate,
 	email,
-	password
+	password,
+	role = 'user',
+	isAdmin = false
 }) {
 	const passwordHash = await hashPassword(password);
 
@@ -33,10 +37,13 @@ export async function createMember({
         middle_name,
         birthdate,
         email,
-        password_hash
+        password_hash,
+        role,
+        is_admin
       ) VALUES (
         $1, $2, $3,
-        $4, $5, $6
+        $4, $5, $6,
+        $7, $8
       ) RETURNING *
     ) SELECT
       m.id,
@@ -51,7 +58,7 @@ export async function createMember({
       m.updated_at AS "updatedAt"
     FROM new_member m
     JOIN families f ON m.family_id = f.id`,
-		[familyId, firstName, middleName, birthdate, email, passwordHash]
+		[familyId, firstName, middleName, birthdate, email, passwordHash, role, isAdmin]
 	);
 
 	return result.rows[0];

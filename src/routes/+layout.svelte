@@ -42,7 +42,7 @@
 	}
 
 	main {
-		height: 100vh;
+		min-height: 100vh;
 	}
 
 	@media (max-width: 1050px) {

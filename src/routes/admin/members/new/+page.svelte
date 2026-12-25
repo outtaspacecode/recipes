@@ -2,8 +2,11 @@
 	import Dashboard from '#lib/components/dashboard/Dashboard.svelte';
 	import DashboardHeading from '#lib/components/dashboard/heading/DashboardHeading.svelte';
 	import DashboardPanel from '#lib/components/dashboard/panels/DashboardPanel.svelte';
+	import { resolve } from '$app/paths';
 
 	let { data } = $props();
+
+	let isHead = $state(false);
 </script>
 
 <Dashboard>
@@ -35,7 +38,7 @@
 
 				<label>
 					Middle name
-					<input id="middle-name" name="middle-name" type="text" placeholder="e.g. Leon" required />
+					<input id="middle-name" name="middle-name" type="text" placeholder="e.g. Leon" />
 				</label>
 
 				<label>
@@ -45,7 +48,7 @@
 
 				<label>
 					Household
-					<select>
+					<select id="household" name="household" required>
 						<option disabled selected>Select a household...</option>
 						{#each data.households as household, i (i)}
 							<option value={household.id}>{household.surname}</option>
@@ -72,7 +75,32 @@
 				</label>
 			</div>
 
-			<button type="submit">Add member &rarr;</button>
+			<div class="form-section account-options">
+				<label class="role-toggle">
+					<input id="member-head" name="member-head" type="checkbox" bind:checked={isHead} />
+					<span class="toggle-indicator" aria-hidden="true"></span>
+					<span class="role-info">
+						<strong>Head of house</strong>
+						<small>Designate this person as head of their household.</small>
+					</span>
+					<span class="role-note">{isHead ? 'Household head' : 'Family member'}</span>
+				</label>
+
+				<label>
+					Make Admin
+					<input
+						id="make-admin"
+						name="make-admin"
+						type="text"
+						placeholder="Type 'make-admin' to make member an admin"
+					/>
+				</label>
+			</div>
+
+			<div class="form-footer">
+				<a class="cancel-link" href={resolve('/admin/members')}>Cancel</a>
+				<button type="submit">Add member <span>&rarr;</span></button>
+			</div>
 		</form>
 	</DashboardPanel>
 </Dashboard>
@@ -132,8 +160,8 @@
 		column-gap: 30px;
 		margin: 18px 22px;
 
-		&:not(:last-of-type) {
-			border-bottom: 1px solid var(--neutral-200);
+		&:not(.account-options) {
+			border-bottom: 1px solid var(--neutral-100);
 		}
 	}
 
@@ -145,7 +173,7 @@
 		font-weight: 600;
 	}
 
-	input,
+	input:not([type='checkbox']),
 	select {
 		background: var(--neutral-50);
 		border-radius: 3px;
@@ -166,7 +194,7 @@
 		}
 
 		&::placeholder {
-			color: var(--umber-400);
+			color: var(--umber-500);
 			opacity: 1;
 		}
 	}
@@ -184,5 +212,129 @@
 		background-size:
 			0.3rem 0.3rem,
 			0.3rem 0.3rem;
+	}
+
+	.role-toggle {
+		display: inline-flex;
+		align-items: center;
+		flex-direction: row;
+		gap: 10px;
+		cursor: pointer;
+		border: 1px solid var(--neutral-200);
+		border-radius: 3px;
+		padding: 0 18px;
+	}
+
+	.role-toggle input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.toggle-indicator {
+		position: relative;
+		width: 30px;
+		height: 17px;
+		flex: 0 0 auto;
+		border: 1px solid var(--neutral-300);
+		border-radius: 999px;
+		background: var(--neutral-100);
+		transition:
+			background 0.3s ease,
+			border-color 0.3s ease;
+
+		&::after {
+			position: absolute;
+			top: 1.2px;
+			left: 2px;
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			background: var(--neutral-50);
+			box-shadow: 0 1px 2px rgb(from var(--umber-950) r g b / 18%);
+			content: '';
+			transition: transform 0.3s ease;
+		}
+	}
+
+	.role-toggle input:checked + .toggle-indicator {
+		border-color: var(--teal-600);
+		background: var(--teal-600);
+	}
+
+	.role-toggle input:checked + .toggle-indicator::after {
+		transform: translateX(12px);
+	}
+
+	.role-info {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+
+		strong {
+			font-weight: 700;
+			font-size: 0.7rem;
+		}
+
+		small {
+			color: var(--umber-500);
+			font-size: 0.6rem;
+		}
+	}
+
+	.role-note {
+		margin-left: auto;
+		font-size: 0.6rem;
+		color: var(--umber-500);
+	}
+
+	.form-footer {
+		border-top: 1px solid var(--neutral-200);
+		padding: 16px 20px;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 16px;
+	}
+
+	.cancel-link {
+		font-family: var(--sans-font);
+		font-size: 0.8rem;
+
+		&:hover {
+			color: var(--amber-700);
+		}
+	}
+
+	button[type='submit'] {
+		display: inline-flex;
+		min-height: 35px;
+		align-items: center;
+		gap: 7px;
+		padding: 0 12px;
+		border-radius: 3px;
+		border: 1px solid var(--teal-700);
+		background: var(--teal-700);
+		color: var(--neutral-50);
+		font-family: var(--sans-font);
+		font-size: 0.8rem;
+		white-space: nowrap;
+		transition:
+			background 0.3s ease,
+			color 0.3s ease;
+
+		span {
+			font-size: 1rem;
+			font-weight: 500;
+		}
+
+		&:hover {
+			border-color: var(--teal-900);
+			background: var(--teal-900);
+		}
 	}
 </style>
