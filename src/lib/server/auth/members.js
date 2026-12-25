@@ -192,3 +192,17 @@ export async function getAllMembers() {
 
 	return result.rows.map((row) => row.family_members);
 }
+
+/**
+ * Gets a list of all households.
+ *
+ * @returns {Promise<{ id: string, surname: string}[]>}
+ */
+export async function getAllHouseholds() {
+	const result = await db.query(
+		`SELECT id, surname
+    FROM families;`
+	);
+
+	return result.rows;
+}

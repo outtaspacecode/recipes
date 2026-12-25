@@ -22,7 +22,7 @@
 		intro="Everyone has a place at the table. Browse members by household."
 	>
 		{#snippet actions()}
-			<DashboardAction href={resolve('/')} icon="+" label="Add a member" />
+			<DashboardAction href={resolve('/admin/members/new')} icon="+" label="Add a member" />
 		{/snippet}
 	</DashboardHeading>
 
