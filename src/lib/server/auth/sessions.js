@@ -63,8 +63,9 @@ export async function validateSession(token) {
 		`SELECT
       m.id,
       m.first_name,
+			m.nickname,
       m.middle_name,
-      f.surname,
+      h.surname,
       m.birthdate,
       m.email,
       m.role,
@@ -73,7 +74,7 @@ export async function validateSession(token) {
       m.updated_at,
       s.expires_at
     FROM members m
-    JOIN families f ON m.family_id = f.id
+    JOIN households h ON m.household_id = h.id
     JOIN sessions s ON s.member_id = m.id
     WHERE s.token_hash = $1
     AND s.expires_at > NOW()`,
@@ -88,6 +89,7 @@ export async function validateSession(token) {
 		member: {
 			id: row.id,
 			firstName: row.first_name,
+			nickname: row.nickname,
 			middleName: row.middle_name,
 			lastName: row.surname,
 			birthdate: row.birthdate,

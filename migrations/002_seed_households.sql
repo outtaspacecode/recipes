@@ -1,4 +1,4 @@
-INSERT INTO families (surname)
+INSERT INTO households (surname)
 VALUES
 ('Beebe'),
 ('Engebrecht'),

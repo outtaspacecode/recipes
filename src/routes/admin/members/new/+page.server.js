@@ -16,20 +16,20 @@ export const actions = {
 		const firstName = String(formData.get('first-name') ?? '').trim();
 		const nickname = String(formData.get('nickname') ?? '').trim();
 		const middleName = String(formData.get('middle-name') ?? '').trim();
-		const familyId = String(formData.get('household') ?? '');
+		const householdId = String(formData.get('household') ?? '');
 		const birthdate = String(formData.get('birthdate') ?? '');
 		const email = String(formData.get('email') ?? '').trim();
 		const password = String(formData.get('password') ?? '').trim();
 		const role = formData.get('member-head') === 'on' ? 'head' : 'member';
 		const isAdmin = String(formData.get('make-admin')) === 'make-admin';
 
-		if (!firstName || !familyId || !birthdate || !email || !password) {
+		if (!firstName || !householdId || !birthdate || !email || !password) {
 			return fail(400, {
 				error: 'Some required fields are missing.',
 				firstName,
 				nickname,
 				middleName,
-				familyId,
+				householdId,
 				birthdate,
 				email,
 				password
@@ -37,14 +37,14 @@ export const actions = {
 		}
 
 		await createMember({
-			familyId,
+			householdId,
 			firstName,
-			middleName,
 			birthdate,
 			email,
 			password,
 			role,
-			isAdmin
+			isAdmin,
+			...{ nickname: nickname ?? null, middleName: middleName ?? null }
 		});
 
 		redirect(303, '/admin/members');

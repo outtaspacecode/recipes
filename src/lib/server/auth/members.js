@@ -7,19 +7,21 @@ import { hashPassword } from '#lib/server/auth/password.js';
  * Creates a new member account.
  *
  * @param {Object} data
- * @param {string} data.familyId
+ * @param {string} data.householdId
  * @param {string} data.firstName
- * @param {string} data.middleName
+ * @param {string | null} data.nickname
+ * @param {string | null} data.middleName
  * @param {string} data.birthdate
  * @param {string} data.email
  * @param {string} data.password
- * @param {string} data.role
- * @param {boolean} data.isAdmin
+ * @param {string} [data.role]
+ * @param {boolean} [data.isAdmin]
  * @returns {Promise<App.Member>}
  */
 export async function createMember({
-	familyId,
+	householdId,
 	firstName,
+	nickname,
 	middleName,
 	birthdate,
 	email,
@@ -32,8 +34,9 @@ export async function createMember({
 	const result = await db.query(
 		`WITH new_member AS (
       INSERT INTO members (
-        family_id,
+        household_id,
         first_name,
+        nickname,
         middle_name,
         birthdate,
         email,
@@ -43,13 +46,14 @@ export async function createMember({
       ) VALUES (
         $1, $2, $3,
         $4, $5, $6,
-        $7, $8
+        $7, $8, $9
       ) RETURNING *
     ) SELECT
       m.id,
       m.first_name AS "firstName",
+      m.nickname,
       m.middle_name AS "middleName",
-      f.surname AS "lastName",
+      h.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
@@ -57,8 +61,8 @@ export async function createMember({
       m.created_at AS "createdAt",
       m.updated_at AS "updatedAt"
     FROM new_member m
-    JOIN families f ON m.family_id = f.id`,
-		[familyId, firstName, middleName, birthdate, email, passwordHash, role, isAdmin]
+    JOIN households h ON m.household_id = h.id`,
+		[householdId, firstName, nickname, middleName, birthdate, email, passwordHash, role, isAdmin]
 	);
 
 	return result.rows[0];
@@ -75,8 +79,9 @@ export async function getMemberByEmail(email) {
 		`SELECT
       m.id,
       m.first_name AS "firstName",
+      m.nickname,
       m.middle_name AS "middleName",
-      f.surname AS "lastName",
+      h.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
@@ -84,7 +89,7 @@ export async function getMemberByEmail(email) {
       m.created_at AS "createdAt",
       m.updated_at AS "updatedAt"
     FROM members m
-    JOIN families f ON m.family_id = f.id
+    JOIN households h ON m.household_id = h.id
     WHERE LOWER(email) = LOWER($1)`,
 		[email.trim()]
 	);
@@ -103,8 +108,9 @@ export async function getMemberById(id) {
 		`SELECT
       m.id,
       m.first_name AS "firstName",
+      m.nickname,
       m.middle_name AS "middleName",
-      f.surname AS "lastName",
+      h.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
@@ -112,7 +118,7 @@ export async function getMemberById(id) {
       m.created_at AS "createdAt",
       m.updated_at AS "updatedAt"
     FROM members m
-    JOIN families f ON m.family_id = f.id
+    JOIN households h ON m.household_id = h.id
     WHERE m.id = $1`,
 		[id]
 	);
@@ -132,8 +138,9 @@ export async function getMemberByEmailForAuth(email) {
 		`SELECT
       m.id,
       m.first_name AS "firstName",
+      m.nickname,
       m.middle_name AS "middleName",
-      f.surname AS "lastName",
+      h.surname AS "lastName",
       m.birthdate,
       m.email,
       m.role,
@@ -142,7 +149,7 @@ export async function getMemberByEmailForAuth(email) {
       m.created_at AS "createdAt",
       m.updated_at AS "updatedAt"
     FROM members m
-    JOIN families f ON m.family_id = f.id
+    JOIN households h ON m.household_id = h.id
     WHERE LOWER(email) = LOWER($1)`,
 		[email.trim()]
 	);
@@ -170,7 +177,7 @@ export async function emailExists(email) {
 }
 
 /**
- * Gets all members grouped into families.
+ * Gets all members grouped into households.
  *
  * @returns {Promise<App.Member[][]>}
  */
@@ -180,8 +187,9 @@ export async function getAllMembers() {
       json_build_object(
         'id', m.id,
         'firstName', m.first_name,
+        'nickname', m.nickname,
         'middleName', m.middle_name,
-        'lastName', f.surname,
+        'lastName', h.surname,
         'birthdate', m.birthdate,
         'email', m.email,
         'role', m.role,
@@ -190,14 +198,14 @@ export async function getAllMembers() {
         'updatedAt', m.updated_at
       )
       ORDER BY m.id
-    ) AS family_members
+    ) AS household_members
     FROM members m
-    JOIN families f ON m.family_id = f.id
-    GROUP BY f.id
-    ORDER BY f.surname`
+    JOIN households h ON m.household_id = h.id
+    GROUP BY h.id
+    ORDER BY h.surname`
 	);
 
-	return result.rows.map((row) => row.family_members);
+	return result.rows.map((row) => row.household_members);
 }
 
 /**
@@ -208,7 +216,7 @@ export async function getAllMembers() {
 export async function getAllHouseholds() {
 	const result = await db.query(
 		`SELECT id, surname
-    FROM families;`
+    FROM households;`
 	);
 
 	return result.rows;

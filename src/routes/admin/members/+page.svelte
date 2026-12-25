@@ -29,7 +29,7 @@
 	<DashboardSection
 		eyebrow="The family, together"
 		title="Households"
-		subtext={`${data.members.length} households`}
+		subtext={`${data.members.length} ${data.members.length === 1 ? 'household' : 'households'}`}
 	>
 		<DashboardGrid columns={2}>
 			{#each data.members as household, i (i)}

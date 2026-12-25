@@ -5,7 +5,8 @@ declare global {
 		interface Member {
 			id: string;
 			firstName: string;
-			middleName: string;
+			nickname: string | null;
+			middleName: string | null;
 			lastName: string;
 
 			birthdate: Date;
