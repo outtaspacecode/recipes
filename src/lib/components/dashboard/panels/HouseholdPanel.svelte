@@ -15,7 +15,7 @@
 		{#each household as member, i (i)}
 			<a class="member-link" href={resolve('/admin/members/[id]', { id: member.id })}>
 				<span class="member-avatar">
-					{member.firstName[0]}{member.middleName[0]}{member.lastName[0]}
+					{member.firstName[0]}{member.middleName?.[0]}{member.lastName[0]}
 				</span>
 				<p class="member-name">{member.firstName} {member.lastName}</p>
 				{#if member.role === 'head'}

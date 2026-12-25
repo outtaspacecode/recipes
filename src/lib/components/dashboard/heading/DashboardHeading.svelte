@@ -1,4 +1,6 @@
 <script>
+	import Eyebrow from '#lib/components/elements/Eyebrow.svelte';
+
 	/**
 	 * @typedef {Object} Props
 	 * @property {string} [eyebrow]
@@ -14,7 +16,7 @@
 <div class="header">
 	<div>
 		{#if eyebrow}
-			<p class="eyebrow"><span></span> {eyebrow}</p>
+			<Eyebrow text={eyebrow} />
 		{/if}
 		<h1>{heading}</h1>
 		{#if intro}
@@ -33,24 +35,6 @@
 		justify-content: space-between;
 		gap: 28px;
 		margin-bottom: 28px;
-	}
-
-	.eyebrow {
-		color: var(--teal-700);
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		font-family: var(--sans-font);
-		font-size: 0.65rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 1.5px;
-
-		span {
-			width: 18px;
-			height: 1px;
-			background: var(--amber-400);
-		}
 	}
 
 	.intro {

@@ -7,6 +7,8 @@
 	 * @property {string} [subtext]
 	 */
 
+	import Eyebrow from '#lib/components/elements/Eyebrow.svelte';
+
 	/** @type {Props} */
 	let { children, eyebrow, title, subtext } = $props();
 </script>
@@ -15,7 +17,7 @@
 	<div class="heading">
 		<div class="section-title">
 			{#if eyebrow}
-				<p class="eyebrow"><span></span> {eyebrow}</p>
+				<Eyebrow text={eyebrow} fontSize="0.6rem" />
 			{/if}
 			<h2>{title}</h2>
 		</div>
@@ -37,24 +39,6 @@
 		gap: 22px;
 		align-items: flex-end;
 		justify-content: space-between;
-	}
-
-	.eyebrow {
-		color: var(--teal-700);
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		font-family: var(--sans-font);
-		font-size: 0.6rem;
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: 1.5px;
-
-		span {
-			width: 18px;
-			height: 1px;
-			background: var(--amber-400);
-		}
 	}
 
 	h2 {
