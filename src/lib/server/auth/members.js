@@ -197,7 +197,7 @@ export async function getAllMembers() {
         'createdAt', m.created_at,
         'updatedAt', m.updated_at
       )
-      ORDER BY m.id
+      ORDER BY m.birthdate, m.id
     ) AS household_members
     FROM members m
     JOIN households h ON m.household_id = h.id

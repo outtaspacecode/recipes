@@ -45,7 +45,7 @@
 <style>
 	.search-box {
 		display: flex;
-		width: min(380px, 55%);
+		width: min(470px, 55%);
 		height: 34px;
 		align-items: center;
 		gap: 8px;

@@ -23,11 +23,11 @@
 		<div class="header-panel-outer">
 			<DashboardPanel>
 				<div class="header-panel-inner">
-					<span>
+					<span class="avatar">
 						{data.memberData.firstName[0]}{data.memberData.middleName?.[0]}{data.memberData
 							.lastName[0]}
 					</span>
-					<span>
+					<span class="title-info">
 						<Eyebrow text="Member profile" />
 						<h1>
 							{data.memberData.firstName}
@@ -36,8 +36,11 @@
 						<p class="household">{data.memberData.lastName} household</p>
 					</span>
 					<span class="header-actions">
+						{#if data.memberData.isAdmin}
+							<span class="badge badge-teal">Admin</span>
+						{/if}
 						{#if data.memberData.role === 'head'}
-							<span class="badge">Head of house</span>
+							<span class="badge badge-gold">Head of house</span>
 						{/if}
 						<DashboardAction href={resolve('/')} label="Edit member" />
 					</span>
@@ -58,8 +61,12 @@
 					</span>
 
 					<span>
-						<small>Household</small>
-						<strong>{data.memberData.lastName}</strong>
+						<small>Preferred name</small>
+						{#if data.memberData.nickname}
+							<strong>{data.memberData.nickname}</strong>
+						{:else}
+							<em>None</em>
+						{/if}
 					</span>
 
 					<span>
@@ -111,11 +118,63 @@
 	.header-panel-inner {
 		display: flex;
 		align-items: center;
-		gap: 20px;
+		gap: 32px;
+		min-height: 120px;
+	}
+
+	.avatar {
+		width: 65px;
+		height: 65px;
+		background-color: var(--teal-100);
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		color: var(--teal-500);
+		font-size: 1.1rem;
+	}
+
+	.title-info {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	h1 {
+		font-size: 1.5rem;
+		font-weight: 500;
+	}
+
+	.household {
+		font-size: 0.75rem;
+		font-family: var(--sans-font);
+		text-transform: uppercase;
+		color: var(--umber-500);
 	}
 
 	.header-actions {
 		margin-left: auto;
+		display: flex;
+		gap: 20px;
+		align-items: center;
+	}
+
+	.badge {
+		border-radius: 999px;
+		padding: 5px 10px;
+		font-family: var(--sans-font);
+		font-size: 0.75rem;
+	}
+
+	.badge-gold {
+		background: var(--amber-50);
+		border: 1px solid var(--amber-200);
+		color: var(--neutral-500);
+	}
+
+	.badge-teal {
+		background: var(--teal-50);
+		border: 1px solid var(--teal-200);
+		color: var(--teal-400);
 	}
 
 	.panel-top {
@@ -132,6 +191,18 @@
 		span {
 			display: flex;
 			flex-direction: column;
+			gap: 1px;
+
+			small {
+				font-size: 0.55rem;
+				text-transform: uppercase;
+				font-family: var(--sans-font);
+			}
+
+			strong {
+				font-weight: 500;
+				font-size: 0.8rem;
+			}
 		}
 	}
 </style>

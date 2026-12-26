@@ -82,5 +82,6 @@
 		padding: 5px 9px;
 		font-family: var(--sans-font);
 		font-size: 0.6rem;
+		color: var(--neutral-500);
 	}
 </style>

@@ -304,6 +304,7 @@
 	.cancel-link {
 		font-family: var(--sans-font);
 		font-size: 0.8rem;
+		padding: 5px;
 
 		&:hover {
 			color: var(--amber-700);

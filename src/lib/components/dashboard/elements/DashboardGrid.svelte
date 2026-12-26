@@ -19,3 +19,11 @@
 >
 	{@render children?.()}
 </div>
+
+<style>
+	@media (max-width: 760px) {
+		div {
+			grid-template-columns: 1fr !important;
+		}
+	}
+</style>
