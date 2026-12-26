@@ -118,19 +118,20 @@
 	.header-panel-inner {
 		display: flex;
 		align-items: center;
-		gap: 32px;
+		gap: 18px;
 		min-height: 120px;
 	}
 
 	.avatar {
-		width: 65px;
-		height: 65px;
+		width: 50px;
+		aspect-ratio: 1 / 1;
 		background-color: var(--teal-100);
 		border-radius: 50%;
 		display: grid;
 		place-items: center;
 		color: var(--teal-500);
-		font-size: 1.1rem;
+		font-size: 0.85rem;
+		padding: 10px;
 	}
 
 	.title-info {
@@ -154,7 +155,7 @@
 	.header-actions {
 		margin-left: auto;
 		display: flex;
-		gap: 20px;
+		gap: 14px;
 		align-items: center;
 	}
 
@@ -162,13 +163,15 @@
 		border-radius: 999px;
 		padding: 5px 10px;
 		font-family: var(--sans-font);
-		font-size: 0.75rem;
+		font-size: 0.65rem;
 	}
 
 	.badge-gold {
 		background: var(--amber-50);
 		border: 1px solid var(--amber-200);
 		color: var(--neutral-500);
+		overflow: hidden;
+		white-space: nowrap;
 	}
 
 	.badge-teal {
@@ -181,6 +184,14 @@
 		padding-bottom: 14px;
 		margin-bottom: 14px;
 		border-bottom: 1px solid var(--neutral-200);
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	h2 {
+		font-size: 1.3rem;
+		font-weight: 500;
 	}
 
 	.member-details-grid {
@@ -203,6 +214,36 @@
 				font-weight: 500;
 				font-size: 0.8rem;
 			}
+		}
+	}
+
+	@media (max-width: 1050px) {
+		.header-panel-inner {
+			gap: 12px;
+		}
+
+		.header-actions {
+			gap: 8px;
+		}
+
+		.badge {
+			font-size: 0.6rem;
+		}
+
+		.avatar {
+			width: 40px;
+			font-size: 0.65rem;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.header-panel-inner {
+			flex-wrap: wrap;
+		}
+
+		.header-actions {
+			flex-direction: row-reverse;
+			margin-inline: 0;
 		}
 	}
 </style>
