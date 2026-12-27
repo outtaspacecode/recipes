@@ -14,8 +14,8 @@ export const db = new Pool({
  */
 export async function dbUp() {
 	try {
-		await db.query('SELECT 1');
-		return true;
+		const result = await db.query('SELECT to_regclass(\'public.members\') IS NOT NULL as "exists"');
+		return result.rows[0].exists;
 	} catch (err) {
 		console.error('DB health check failed', err);
 		return false;

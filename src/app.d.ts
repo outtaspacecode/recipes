@@ -1,6 +1,6 @@
 declare global {
 	namespace App {
-		type MemberRole = 'member' | 'head';
+		type MemberRole = 'head' | 'member' | 'child';
 
 		interface Member {
 			id: string;

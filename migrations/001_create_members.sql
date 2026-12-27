@@ -1,6 +1,7 @@
 CREATE TYPE family_roles AS ENUM (
   'member',
-  'head'
+  'head',
+  'child'
 );
 
 CREATE TABLE households (
