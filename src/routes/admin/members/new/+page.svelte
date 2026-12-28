@@ -7,6 +7,7 @@
 	let { data } = $props();
 
 	let isHead = $state(false);
+	let isChild = $state(false);
 </script>
 
 <Dashboard>
@@ -60,7 +61,7 @@
 			<div class="form-section">
 				<label>
 					Email address
-					<input id="email" name="email" type="email" placeholder="name@email.com" required />
+					<input id="email" name="email" type="email" placeholder="name@email.com" />
 				</label>
 
 				<label>
@@ -94,6 +95,16 @@
 						type="text"
 						placeholder="Type 'make-admin' to make member an admin"
 					/>
+				</label>
+
+				<label class="role-toggle">
+					<input id="is-child" name="is-child" type="checkbox" bind:checked={isChild} />
+					<span class="toggle-indicator" aria-hidden="true"></span>
+					<span class="role-info">
+						<strong>Child</strong>
+						<small>Does the account belong to a child?</small>
+					</span>
+					<span class="role-note">{isChild ? 'Child' : ''}</span>
 				</label>
 			</div>
 

@@ -23,9 +23,9 @@ CREATE TABLE members (
 
   birthdate DATE NOT NULL,
 
-  email VARCHAR(255) NOT NULL,
+  email VARCHAR(255),
   role family_roles NOT NULL DEFAULT 'member',
-  password_hash TEXT NOT NULL,
+  password_hash TEXT,
 
   is_admin BOOLEAN NOT NULL DEFAULT FALSE,
   is_revoked BOOLEAN NOT NULL DEFAULT FALSE,

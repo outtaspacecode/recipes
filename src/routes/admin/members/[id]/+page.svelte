@@ -16,6 +16,11 @@
 			day: 'numeric'
 		});
 	};
+
+	/** @param {string} str */
+	const capilitalize = (str) => {
+		return str[0].toUpperCase() + str.slice(1);
+	};
 </script>
 
 {#if data.memberData}
@@ -80,7 +85,11 @@
 
 					<span>
 						<small>Role</small>
-						<strong>{data.memberData.role === 'head' ? 'Head of house' : 'Member'}</strong>
+						<strong>
+							{data.memberData.role === 'head'
+								? 'Head of house'
+								: capilitalize(data.memberData.role)}
+						</strong>
 					</span>
 
 					<span>
@@ -210,6 +219,7 @@
 				font-family: var(--sans-font);
 			}
 
+			em,
 			strong {
 				font-weight: 500;
 				font-size: 0.8rem;
