@@ -6,8 +6,8 @@
 
 	let { data } = $props();
 
-	let isHead = $state(false);
-	let isChild = $state(false);
+	let isAdmin = $state(false);
+	let memberRole = $state('member');
 </script>
 
 <Dashboard>
@@ -61,7 +61,14 @@
 			<div class="form-section">
 				<label>
 					Email address
-					<input id="email" name="email" type="email" placeholder="name@email.com" />
+					<input
+						id="email"
+						name="email"
+						type="email"
+						placeholder="name@email.com"
+						disabled={memberRole === 'child'}
+						required={memberRole !== 'child'}
+					/>
 				</label>
 
 				<label>
@@ -72,39 +79,44 @@
 						type="text"
 						placeholder="Enter a password"
 						value="password"
+						disabled={memberRole === 'child'}
+						required={memberRole !== 'child'}
 					/>
 				</label>
 			</div>
 
 			<div class="form-section account-options">
+				<label>
+					Role
+					<select id="household" name="household" bind:value={memberRole} required>
+						<option value="member" selected>Member</option>
+						<option value="head">Head</option>
+						<option value="child">Child</option>
+					</select>
+				</label>
+
 				<label class="role-toggle">
-					<input id="member-head" name="member-head" type="checkbox" bind:checked={isHead} />
+					<input id="make-admin" name="make-admin" type="checkbox" bind:checked={isAdmin} />
 					<span class="toggle-indicator" aria-hidden="true"></span>
 					<span class="role-info">
-						<strong>Head of house</strong>
-						<small>Designate this person as head of their household.</small>
+						<strong>Make admin</strong>
+						<small>Create an admin account.</small>
 					</span>
-					<span class="role-note">{isHead ? 'Household head' : 'Family member'}</span>
 				</label>
 
 				<label>
-					Make Admin
+					Confirm admin
 					<input
-						id="make-admin"
-						name="make-admin"
+						id="confirm-make-admin"
+						name="confirm-make-admin"
 						type="text"
-						placeholder="Type 'make-admin' to make member an admin"
+						placeholder={isAdmin
+							? "Confirm admin by typing 'make-admin'"
+							: 'Field available for admin accounts'}
+						disabled={!isAdmin}
+						pattern="^make-admin$"
+						required={isAdmin}
 					/>
-				</label>
-
-				<label class="role-toggle">
-					<input id="is-child" name="is-child" type="checkbox" bind:checked={isChild} />
-					<span class="toggle-indicator" aria-hidden="true"></span>
-					<span class="role-info">
-						<strong>Child</strong>
-						<small>Does the account belong to a child?</small>
-					</span>
-					<span class="role-note">{isChild ? 'Child' : ''}</span>
 				</label>
 			</div>
 
@@ -295,12 +307,6 @@
 			color: var(--umber-500);
 			font-size: 0.6rem;
 		}
-	}
-
-	.role-note {
-		margin-left: auto;
-		font-size: 0.6rem;
-		color: var(--umber-500);
 	}
 
 	.form-footer {
