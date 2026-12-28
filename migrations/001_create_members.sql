@@ -33,6 +33,19 @@ CREATE TABLE members (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
+  CONSTRAINT members_role_credentials CHECK (
+    (
+      role = 'child'
+      AND email IS NULL
+      AND password_hash IS NULL
+      AND is_admin = FALSE
+    ) OR (
+      role IN ('member', 'head')
+      AND email IS NOT NULL
+      AND password_hash IS NOT NULL
+    )
+  ),
+
   CONSTRAINT members_email_format
     CHECK (email ~ '^[^\s@]+@[^\s@]+\.[^\s@]+$'),
 
