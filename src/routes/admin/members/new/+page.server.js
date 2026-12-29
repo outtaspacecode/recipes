@@ -18,34 +18,70 @@ export const actions = {
 		const middleName = String(formData.get('middle-name') ?? '').trim();
 		const householdId = String(formData.get('household') ?? '');
 		const birthdate = String(formData.get('birthdate') ?? '');
-		const email = String(formData.get('email') ?? '').trim();
-		const password = String(formData.get('password') ?? '').trim();
-		const role = formData.get('member-head') === 'on' ? 'head' : 'member';
-		const isAdmin = String(formData.get('make-admin')) === 'make-admin';
+		const role = String(formData.get('role') ?? '');
 
-		if (!firstName || !householdId || !birthdate || !email || !password) {
+		const email = role === 'child' ? '' : String(formData.get('email') ?? '').trim();
+		const password = role === 'child' ? '' : String(formData.get('password') ?? '').trim();
+		const isAdmin =
+			formData.get('make-admin') === 'on' && role === 'child'
+				? false
+				: String(formData.get('confirm-admin') ?? '') === 'make-admin';
+
+		console.log(
+			firstName,
+			nickname,
+			middleName,
+			householdId,
+			birthdate,
+			role,
+			email,
+			password,
+			isAdmin
+		);
+
+		if (!firstName || !householdId || !birthdate || !role) {
 			return fail(400, {
-				error: 'Some required fields are missing.',
+				error: 'Required fields are missing.',
 				firstName,
 				nickname,
 				middleName,
 				householdId,
 				birthdate,
 				email,
-				password
+				password,
+				role
 			});
 		}
 
-		await createMember({
-			householdId,
-			firstName,
-			birthdate,
-			email,
-			password,
-			role,
-			isAdmin,
-			...{ nickname: nickname ?? null, middleName: middleName ?? null }
-		});
+		if (!['member', 'admin', 'child'].includes(role)) {
+			return fail(400, {
+				error: 'Role not valid.',
+				firstName,
+				nickname,
+				middleName,
+				householdId,
+				birthdate,
+				email,
+				password,
+				role
+			});
+		}
+
+		const adjustedValues = {
+			nickname: nickname ?? null,
+			middleName: middleName ?? null,
+			email: email ?? null,
+			password: password ?? null
+		};
+
+		// await createMember({
+		// 	householdId,
+		// 	firstName,
+		// 	birthdate,
+		// 	role,
+		// 	isAdmin,
+		// 	...adjustedValues
+		// });
 
 		redirect(303, '/admin/members');
 	}

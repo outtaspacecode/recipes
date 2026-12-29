@@ -8,7 +8,22 @@
 
 	let isAdmin = $state(false);
 	let memberRole = $state('member');
+
+	const now = new Date();
+	const today = [
+		now.getFullYear(),
+		String(now.getMonth() + 1).padStart(2, '0'),
+		String(now.getDate()).padStart(2, '0')
+	].join('-');
+
+	const handleRoleChanged = () => {
+		if (memberRole === 'child') isAdmin = false;
+	};
 </script>
+
+<svelte:head>
+	<title>Add family member — Beebe Family Recipes</title>
+</svelte:head>
 
 <Dashboard>
 	<DashboardHeading
@@ -44,7 +59,7 @@
 
 				<label>
 					Birthdate
-					<input id="birthdate" name="birthdate" type="date" required />
+					<input id="birthdate" name="birthdate" type="date" max={today} required />
 				</label>
 
 				<label>
@@ -88,36 +103,49 @@
 			<div class="form-section account-options">
 				<label>
 					Role
-					<select id="household" name="household" bind:value={memberRole} required>
+					<select
+						id="role"
+						name="role"
+						bind:value={memberRole}
+						onchange={handleRoleChanged}
+						required
+					>
 						<option value="member" selected>Member</option>
 						<option value="head">Head</option>
 						<option value="child">Child</option>
 					</select>
 				</label>
 
-				<label class="role-toggle">
-					<input id="make-admin" name="make-admin" type="checkbox" bind:checked={isAdmin} />
-					<span class="toggle-indicator" aria-hidden="true"></span>
-					<span class="role-info">
-						<strong>Make admin</strong>
-						<small>Create an admin account.</small>
-					</span>
-				</label>
-
-				<label>
-					Confirm admin
-					<input
-						id="confirm-make-admin"
-						name="confirm-make-admin"
-						type="text"
-						placeholder={isAdmin
-							? "Confirm admin by typing 'make-admin'"
-							: 'Field available for admin accounts'}
-						disabled={!isAdmin}
-						pattern="^make-admin$"
-						required={isAdmin}
-					/>
-				</label>
+				<div class={`admin-inputs ${memberRole === 'child' ? 'admin-inputs-disabled' : ''}`}>
+					<label class="role-toggle">
+						<input
+							id="make-admin"
+							name="make-admin"
+							type="checkbox"
+							bind:checked={isAdmin}
+							disabled={memberRole === 'child'}
+						/>
+						<span class="toggle-indicator" aria-hidden="true"></span>
+						<span class="role-info">
+							<strong>Make admin</strong>
+							<small>Create an admin account.</small>
+						</span>
+					</label>
+					{#if isAdmin}
+						<div class="confirm-admin-input">
+							<label class="sr-only" for="confirm-admin">
+								Confirm admin by typing make dash admin
+							</label>
+							<input
+								id="confirm-admin"
+								name="confirm-admin"
+								type="text"
+								placeholder="Confirm admin by typing 'make-admin'"
+								pattern="^make-admin$"
+							/>
+						</div>
+					{/if}
+				</div>
 			</div>
 
 			<div class="form-footer">
@@ -220,6 +248,11 @@
 			color: var(--umber-500);
 			opacity: 1;
 		}
+
+		&:disabled {
+			cursor: not-allowed;
+			background: var(--neutral-200);
+		}
 	}
 
 	select {
@@ -237,15 +270,23 @@
 			0.3rem 0.3rem;
 	}
 
+	.admin-inputs {
+		display: inline-flex;
+		align-items: center;
+		flex-direction: row;
+		gap: 12px;
+		border: 1px solid var(--neutral-200);
+		border-radius: 3px;
+		padding: 0 10px;
+	}
+
 	.role-toggle {
+		height: 100%;
+		cursor: pointer;
 		display: inline-flex;
 		align-items: center;
 		flex-direction: row;
 		gap: 10px;
-		cursor: pointer;
-		border: 1px solid var(--neutral-200);
-		border-radius: 3px;
-		padding: 0 18px;
 	}
 
 	.role-toggle input {
@@ -309,6 +350,32 @@
 		}
 	}
 
+	.confirm-admin-input {
+		flex: 1;
+
+		input {
+			width: 100%;
+			margin: 0;
+		}
+	}
+
+	.admin-inputs-disabled {
+		background: var(--neutral-200);
+		cursor: not-allowed;
+
+		.role-toggle {
+			cursor: inherit;
+		}
+
+		.toggle-indicator {
+			background: var(--neutral-400);
+
+			&::after {
+				background: var(--neutral-200);
+			}
+		}
+	}
+
 	.form-footer {
 		border-top: 1px solid var(--neutral-200);
 		padding: 16px 20px;
@@ -353,6 +420,18 @@
 		&:hover {
 			border-color: var(--teal-900);
 			background: var(--teal-900);
+		}
+	}
+
+	@media (max-width: 1050px) {
+		.admin-inputs {
+			flex-direction: column;
+			padding: 10px;
+
+			& > label,
+			& > div {
+				width: 100%;
+			}
 		}
 	}
 </style>

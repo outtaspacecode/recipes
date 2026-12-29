@@ -115,16 +115,6 @@
 		font-size: 0.7rem;
 	}
 
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		clip-path: inset(50%);
-	}
-
 	@media (max-width: 760px) {
 		.search-box {
 			flex: 1;
