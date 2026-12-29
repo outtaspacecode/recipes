@@ -1,7 +1,7 @@
 import { db } from '#lib/server/db.js';
 import { hashPassword } from '#lib/server/auth/password.js';
 
-/** @typedef {App.Member & { password_hash: string }} AuthMember */
+/** @typedef {App.Member & { password_hash: string | null }} AuthMember */
 
 /**
  * Creates a new member account.
@@ -12,8 +12,8 @@ import { hashPassword } from '#lib/server/auth/password.js';
  * @param {string | null} data.nickname
  * @param {string | null} data.middleName
  * @param {string} data.birthdate
- * @param {string} data.email
- * @param {string} data.password
+ * @param {string | null} data.email
+ * @param {string | null} data.password
  * @param {string} [data.role]
  * @param {boolean} [data.isAdmin]
  * @returns {Promise<App.Member>}
@@ -29,7 +29,11 @@ export async function createMember({
 	role = 'user',
 	isAdmin = false
 }) {
-	const passwordHash = await hashPassword(password);
+	/** @type {string | null} */
+	let passwordHash = null;
+	if (password) {
+		passwordHash = await hashPassword(password);
+	}
 
 	const result = await db.query(
 		`WITH new_member AS (
@@ -75,6 +79,8 @@ export async function createMember({
  * @returns {Promise<App.Member | null>}
  */
 export async function getMemberByEmail(email) {
+	if (!email) return null;
+
 	const result = await db.query(
 		`SELECT
       m.id,

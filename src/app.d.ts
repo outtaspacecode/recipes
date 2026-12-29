@@ -11,7 +11,7 @@ declare global {
 
 			birthdate: Date;
 
-			email: string;
+			email: string | null;
 			role: MemberRole;
 
 			isAdmin: boolean;

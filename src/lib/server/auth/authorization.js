@@ -1,15 +1,15 @@
-import { redirect } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
 /**
  * Requires the visitor to be a site admin.
- * Redirects to the home page otherwise.
+ * Throws a forbidden error.
  *
  * @param {App.Locals} locals
  * @returns {App.Member}
  */
 export function requireAdmin(locals) {
 	if (!locals.member || !locals.member.isAdmin) {
-		redirect(303, '/');
+		error(403, 'Forbidden');
 	}
 
 	return locals.member;
