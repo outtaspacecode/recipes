@@ -23,6 +23,13 @@
 	};
 </script>
 
+<svelte:head>
+	<title>
+		{data.memberData?.nickname ? data.memberData?.nickname : data.memberData?.firstName}'s Info —
+		Beebe Family Recipes
+	</title>
+</svelte:head>
+
 {#if data.memberData}
 	<Dashboard>
 		<div class="header-panel-outer">
