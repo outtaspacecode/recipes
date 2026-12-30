@@ -16,7 +16,7 @@
 	<DashboardHeading
 		eyebrow="Family recipes"
 		heading={data.member
-			? `Welcome back, ${data.member.nickname ? data.member.nickname : data.member.firstName}`
+			? `Welcome back, ${data.member.nickname || data.member.firstName}.`
 			: 'Welcome back.'}
 		intro="Browse recipes, ingredients, and notes from your collection."
 	>
