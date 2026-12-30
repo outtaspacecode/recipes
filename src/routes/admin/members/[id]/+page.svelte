@@ -47,7 +47,10 @@
 						{#if data.memberData.role === 'head'}
 							<span class="badge badge-gold">Head of house</span>
 						{/if}
-						<DashboardAction href={resolve('/')} label="Edit member" />
+						<DashboardAction
+							href={resolve('/admin/members/[id]/edit', { id: data.memberData.id })}
+							label="Edit member"
+						/>
 					</span>
 				</div>
 			</DashboardPanel>
@@ -214,7 +217,7 @@
 			gap: 1px;
 
 			small {
-				font-size: 0.55rem;
+				font-size: 0.6rem;
 				text-transform: uppercase;
 				font-family: var(--sans-font);
 			}
@@ -222,7 +225,7 @@
 			em,
 			strong {
 				font-weight: 500;
-				font-size: 0.8rem;
+				font-size: 0.85rem;
 			}
 		}
 	}

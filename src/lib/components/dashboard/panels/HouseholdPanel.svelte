@@ -42,7 +42,7 @@
 	}
 
 	.member-count {
-		font-size: 0.6rem;
+		font-size: 0.65rem;
 	}
 
 	.member-link {
